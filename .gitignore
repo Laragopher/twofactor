@@ -1,0 +1,6 @@
+.agents/
+.idea/
+.vscode/
+*.test
+*.out
+coverage.*

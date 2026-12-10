@@ -1,0 +1,27 @@
+# TEMPLATE: GitHub Actions CI for a Laragopher package. Copy to .github/workflows/tests.yml.
+# Mirrors the framework CI checks (gofmt, go vet, staticcheck, go test -race) without its database services: tests use sqlite in-memory.
+# Source: Laragopher/rut v0.1.1 (commit aceb495, CI run https://github.com/Laragopher/rut/actions/runs/47560634376, conclusion success).
+# Framework reference: /var/home/italo/Software/Go/Laravel/Framework/.github/workflows/tests.yml. Verified 2026-12-05.
+# Package-agnostic: no placeholder to replace. The module path and Go version come from go.mod.
+name: Tests
+
+on:
+  push:
+    branches: [0.x]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
+      - run: go test -race ./...

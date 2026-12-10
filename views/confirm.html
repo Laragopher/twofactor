@@ -1,0 +1,8 @@
+{{template "twofactor::layout" .}}
+{{define "content"}}<p>To continue, open up your Authenticator app and issue your 2FA code.</p>
+<form method="POST" action="">
+{{csrfField}}
+{{with error "2fa_code"}}<p class="error">{{.}}</p>{{end}}
+<input type="text" name="2fa_code" minlength="6" placeholder="123456" autocomplete="one-time-code" required>
+<button type="submit">Confirm code</button>
+</form>{{end}}
