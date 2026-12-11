@@ -47,6 +47,8 @@ github.com/klauspost/cpuid/v2 v2.4.0 h1:S6Hrbc7+ywsr0r+RLapfGBHfyefhCTwEh3A0tV91
 github.com/klauspost/cpuid/v2 v2.4.0/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
 github.com/laragopher/metamodel v0.1.0 h1:/1A8U7tNrSVVp7onvmnjXW30/La80nrRk0APItYTJfE=
 github.com/laragopher/metamodel v0.1.0/go.mod h1:1s+rQXyjYDAT6c5fPpDZ3PwsxuP4qx5HaY0lh9EVUBM=
+github.com/laragopher/metamodel v0.1.1 h1:JrHaja7og9xwK4joIa0RVkkzXKu4YSMh88118tbQ3sI=
+github.com/laragopher/metamodel v0.1.1/go.mod h1:1s+rQXyjYDAT6c5fPpDZ3PwsxuP4qx5HaY0lh9EVUBM=
 github.com/laragopher/metatesting v0.1.0 h1:Rh/UBuEGbuMDQWas0kbEdr0DOonR2qXvgCGUMgc70r8=
 github.com/laragopher/metatesting v0.1.0/go.mod h1:6Zag/TGC0tx8L33TTJ2JXjffuELViciBzo9t8oWsK6c=
 github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=

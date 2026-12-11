@@ -3,7 +3,7 @@ module github.com/laragopher/twofactor
 go 1.27
 
 require (
-	github.com/laragopher/metamodel v0.1.0
+	github.com/laragopher/metamodel v0.1.1
 	github.com/laragopher/metatesting v0.1.0
 	go.laravel.com v0.3.0
 	rsc.io/qr v0.2.0

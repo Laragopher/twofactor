@@ -21,7 +21,7 @@ type Config struct {
 	Table string
 	// Morph is the kind of the authenticatable_id column the migration creates. It is [metamodel.MorphID]
 	// by default, like the numeric key of the PHP package. Use [metamodel.MorphUUID] or
-	// [metamodel.MorphULID] for users with such keys.
+	// [metamodel.MorphULID] for users with such keys, or [metamodel.MorphString] for any other text key.
 	Morph metamodel.Morph
 	// CacheStore is the cache store that holds the used codes. It is empty by default, which means the
 	// default cache.

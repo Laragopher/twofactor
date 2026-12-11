@@ -7,6 +7,7 @@ import (
 	"time"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/db"
 	"go.laravel.com/schema"
 
 	"github.com/laragopher/metamodel"
@@ -140,6 +141,50 @@ func TestTheMorphKindChoosesTheTypeOfTheIdentifierColumn(t *testing.T) {
 
 	if kinds[metamodel.MorphID] == "" || kinds[metamodel.MorphID] == kinds[metamodel.MorphUUID] {
 		t.Fatalf("column types by morph = %v, want two different ones", kinds)
+	}
+}
+
+// Handle is a user whose identifier is text, not a number.
+type Handle struct{ Name string }
+
+func (u Handle) AuthIdentifier() string      { return u.Name }
+func (Handle) AuthPassword() string          { return "" }
+func (Handle) AuthRememberToken() string     { return "" }
+func (u Handle) TwoFactorIdentifier() string { return u.Name + "@example.com" }
+func (Handle) TableName() string             { return "users" }
+
+func TestAStringMorphCreatesATextColumnAndEnablesAUserWithATextIdentifier(t *testing.T) {
+	types := map[metamodel.Morph]string{}
+	for _, kind := range []metamodel.Morph{metamodel.MorphID, metamodel.MorphString} {
+		c := newApp(t, func(cfg *twofactor.Config) { cfg.Morph = kind })
+		columns, err := schema.Columns(c.Context(), "two_factor_authentications")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, column := range columns {
+			if column.Name == "authenticatable_id" {
+				types[kind] = column.Type
+			}
+		}
+		if kind != metamodel.MorphString {
+			continue
+		}
+
+		user := &Handle{Name: "ada"}
+		if _, err := twofactor.Create(c.Context(), user); err != nil {
+			t.Fatal(err)
+		}
+		if err := twofactor.Enable(c.Context(), user); err != nil {
+			t.Fatal(err)
+		}
+		if enabled, err := twofactor.IsEnabled(c.Context(), user); err != nil || !enabled {
+			t.Fatalf("enabled = %v, err = %v", enabled, err)
+		}
+		c.AssertDatabaseHas("two_factor_authentications", db.Values{"authenticatable_id": "ada"})
+	}
+
+	if types[metamodel.MorphString] == "" || types[metamodel.MorphString] == types[metamodel.MorphID] {
+		t.Fatalf("column types by morph = %v, want two different ones", types)
 	}
 }
 

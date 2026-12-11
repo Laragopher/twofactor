@@ -45,7 +45,7 @@ app, err := laravel.New(laravel.Options{
 })
 ```
 
-The table is `two_factor_authentications`. Its `authenticatable_id` column is the numeric morph key of the PHP package. For users with UUID or ULID keys, set `Morph` to `metamodel.MorphUUID` or `metamodel.MorphULID`.
+The table is `two_factor_authentications`. Its `authenticatable_id` column is the numeric morph key of the PHP package. For users with UUID or ULID keys, set `Morph` to `metamodel.MorphUUID` or `metamodel.MorphULID`. For users with any other text key, such as a slug or a username, set it to `metamodel.MorphString` (needs `metamodel` v0.1.1 or later).
 
 Your user type must implement `auth.Authenticatable` with value receivers, and the label of the authenticator app needs an identifier, usually the email:
 
@@ -222,7 +222,7 @@ The package registers `twofactor::login`, `twofactor::confirm` and `twofactor::n
 
 ### Fixed bugs
 
-PR: not opened for any of them.
+Upstream pull requests (Laragear/TwoFactor, branch 4.x): bugs 1 ([#114](https://github.com/Laragear/TwoFactor/pull/114)), 5 ([#115](https://github.com/Laragear/TwoFactor/pull/115)), 6 ([#116](https://github.com/Laragear/TwoFactor/pull/116)), 9 and 11 ([#117](https://github.com/Laragear/TwoFactor/pull/117)), 7 ([#118](https://github.com/Laragear/TwoFactor/pull/118)), 3 and 4 ([#119](https://github.com/Laragear/TwoFactor/pull/119)), 2 ([#120](https://github.com/Laragear/TwoFactor/pull/120)). Not opened for 8, 10, 12 and 13.
 
 | Bug in PHP | In Go |
 |---|---|
