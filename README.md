@@ -22,7 +22,7 @@ Your support allows me to keep this package free, up-to-date and maintainable. A
 ## Requirements
 
 * Go 1.27 or later
-* Laravel Go (`go.laravel.com`) v0.3.0
+* Laravel Go (`go.laravel.com`) v0.7.0
 * A database with one table for the rows, and a cache (the default one is fine) for the used codes
 
 ## Installation
@@ -136,6 +136,8 @@ route.Post("/login/code", func(r *web.Request) *web.Response {
 	return twofactor.Respond(r, result)
 })
 ```
+
+The framework allows five password attempts per minute for each login and client network. After that `Attempt` returns an error that `web.Fail` turns into a response.
 
 The code comes from the `2fa_code` input, and `safe_device` asks to remember the device. `Respond` redirects to the intended page, or shows the `twofactor::login` view, with an error when the code was wrong, or reports the wrong credentials on the `email` field. `result.Outcome` is `Passed`, `CodeRequired`, `CodeInvalid` or `BadCredentials` if you want your own responses.
 
